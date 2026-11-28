@@ -4,9 +4,9 @@ build-backend = "build_backend"
 backend-path = ["."]
 
 [project]
-name = "avault-agent"
+name = "afile-agent"
 version = "0.1.0"
-description = "Connect a Python assistant to an owner-chosen aVault provider"
+description = "Connect a Python assistant to an owner-chosen aFile provider"
 requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 readme = "README.md"

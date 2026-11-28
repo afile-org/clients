@@ -1,7 +1,7 @@
 {
-  "name": "@avault/sdk",
+  "name": "@afile/sdk",
   "version": "0.1.0",
-  "description": "Connect a personal AI agent to aVault: owner-approved asks, private links and agent storage encryption.",
+  "description": "Connect a personal AI agent to aFile: owner-approved asks, private links and agent storage encryption.",
   "type": "module",
   "exports": {
     ".": { "types": "./src/agent.d.ts", "default": "./src/agent.js" },
@@ -11,7 +11,7 @@
   "files": ["src", "spec", "README.md", "LICENSE", "LICENSES"],
   "engines": { "node": ">=24" },
   "dependencies": { "ajv": "^8.17.1", "ajv-formats": "^3.0.1" },
-  "homepage": "https://avault.sh",
-  "repository": { "type": "git", "url": "git+https://github.com/avault-org/clients.git", "directory": "js" },
+  "homepage": "https://afile.sh",
+  "repository": { "type": "git", "url": "git+https://github.com/afile-org/clients.git", "directory": "js" },
   "license": "Apache-2.0"
 }

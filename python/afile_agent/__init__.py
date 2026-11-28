@@ -1,4 +1,4 @@
-"""A personal assistant's HTTPS client for an owner-chosen aVault provider."""
+"""A personal assistant's HTTPS client for an owner-chosen aFile provider."""
 
 from __future__ import annotations
 
@@ -119,7 +119,7 @@ class Agent:
         self._token = token
 
     def _request(self, method, path, *, data=None, key=None):
-        headers = {"Authorization": "Bearer " + self._token, "AVault-Version": "0.1"}
+        headers = {"Authorization": "Bearer " + self._token, "AFile-Version": "0.1"}
         if key is not None:
             headers["Idempotency-Key"] = key
         return self._transport.request(

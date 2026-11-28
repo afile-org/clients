@@ -72,7 +72,7 @@ def pair_local(vault, *, present, name, client_id, redirect_uri, persistent, tim
                     returned = target
                     received.set()
             if accepted:
-                self.respond(200, "aVault received your decision. Return to your assistant.")
+                self.respond(200, "aFile received your decision. Return to your assistant.")
             else:
                 self.respond(409, "This connection is no longer accepting a decision.")
 

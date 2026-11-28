@@ -1,4 +1,4 @@
-"""The HTTPS boundary for aVault agent-http 0.1. Only specified results reach callers."""
+"""The HTTPS boundary for aFile agent-http 0.1. Only specified results reach callers."""
 
 import http.client
 import json
@@ -19,7 +19,7 @@ class VaultError(Exception):
     def __init__(self, status, code):
         self.status = status
         self.code = code
-        super().__init__(f"aVault returned HTTP {status} ({code})")
+        super().__init__(f"aFile returned HTTP {status} ({code})")
 
 
 ERRORS = {
@@ -188,7 +188,7 @@ def string_list(value):
 
 
 def discovery(transport):
-    doc = transport.request(transport.origin + "/.well-known/avault")
+    doc = transport.request(transport.origin + "/.well-known/afile")
     for key in ("versions", "operations", "profiles"):
         require(string_list(doc.get(key)), "Invalid vault capabilities")
     profiles = doc["profiles"]

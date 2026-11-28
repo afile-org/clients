@@ -1,4 +1,4 @@
-"""Build the pure-Python SDK from this folder alone, with no package index. Adapted from aVault's python/build_backend.py."""
+"""Build the pure-Python SDK from this folder alone, with no package index. Adapted from aFile's python/build_backend.py."""
 
 import base64
 import csv
@@ -19,16 +19,16 @@ PROJECT = Path(__file__).resolve().parent
 def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     version = tomllib.loads((PROJECT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
-        raise ValueError("Expected a numeric aVault release version")
-    dist = f"avault_agent-{version}.dist-info"
-    name = f"avault_agent-{version}-py3-none-any.whl"
+        raise ValueError("Expected a numeric aFile release version")
+    dist = f"afile_agent-{version}.dist-info"
+    name = f"afile_agent-{version}-py3-none-any.whl"
     files = {}
     for module in ("__init__.py", "_wire.py", "_authorization.py", "_loopback.py", "types.py", "py.typed"):
-        files["avault_agent/" + module] = (PROJECT / "avault_agent" / module).read_bytes()
+        files["afile_agent/" + module] = (PROJECT / "afile_agent" / module).read_bytes()
     meta = (
-        "Metadata-Version: 2.4\nName: avault-agent\nVersion: "
+        "Metadata-Version: 2.4\nName: afile-agent\nVersion: "
         + version
-        + "\nSummary: Connect a Python assistant to an owner-chosen aVault provider"
+        + "\nSummary: Connect a Python assistant to an owner-chosen aFile provider"
         "\nRequires-Python: >=3.10\nLicense-Expression: Apache-2.0"
         "\nLicense-File: Apache-2.0.txt\nDescription-Content-Type: text/plain\n\n"
         "Discover an owner's vault, offer private links and use owner-approved requests over HTTPS.\n"
@@ -36,7 +36,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     files[dist + "/METADATA"] = meta.encode()
     files[dist + "/licenses/Apache-2.0.txt"] = (PROJECT / "LICENSES/Apache-2.0.txt").read_bytes()
     files[dist + "/WHEEL"] = (
-        b"Wheel-Version: 1.0\nGenerator: aVault\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
+        b"Wheel-Version: 1.0\nGenerator: aFile\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
     )
     record = io.StringIO(newline="")
     rows = csv.writer(record, lineterminator="\n")
