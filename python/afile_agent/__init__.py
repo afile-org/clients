@@ -1,4 +1,4 @@
-"""A personal assistant's HTTPS client for an owner-chosen aFile provider."""
+"""A personal agent's HTTPS client for an owner-chosen aFile provider."""
 
 from __future__ import annotations
 

@@ -28,7 +28,7 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     meta = (
         "Metadata-Version: 2.4\nName: afile-agent\nVersion: "
         + version
-        + "\nSummary: Connect a Python assistant to an owner-chosen aFile provider"
+        + "\nSummary: Connect a Python agent to an owner-chosen aFile provider"
         "\nRequires-Python: >=3.10\nLicense-Expression: Apache-2.0"
         "\nLicense-File: Apache-2.0.txt\nDescription-Content-Type: text/plain\n\n"
         "Discover an owner's vault, offer private links and use owner-approved requests over HTTPS.\n"

@@ -57,7 +57,7 @@ def register(transport, name, redirect_uri, persistent):
     )
     require(
         string(name) and len(name) <= 80 and name.strip() == name and name.isprintable(),
-        "Choose a public assistant name of 1–80 characters",
+        "Choose a public agent name of 1–80 characters",
     )
     info = metadata(transport)
     require("registration_endpoint" in info, "This provider requires a registered client ID and callback")

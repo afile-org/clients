@@ -21,7 +21,7 @@ def pair_local(vault, *, present, name, client_id, redirect_uri, persistent, tim
     require(type(timeout) in (int, float) and math.isfinite(timeout) and timeout > 0,
             "Choose a positive pairing timeout")
     require((name is None) != (client_id is None) and isinstance(name or client_id, str)
-            and (name or client_id).strip(), "Choose a public assistant name or a registered client ID")
+            and (name or client_id).strip(), "Choose a public agent name or a registered client ID")
     require(not client_id or redirect_uri, "Supply the exact registered loopback callback")
     host, port, path = "127.0.0.1", 0, "/callback"
     if redirect_uri is not None:
@@ -72,7 +72,7 @@ def pair_local(vault, *, present, name, client_id, redirect_uri, persistent, tim
                     returned = target
                     received.set()
             if accepted:
-                self.respond(200, "aFile received your decision. Return to your assistant.")
+                self.respond(200, "aFile received your decision. Return to your agent.")
             else:
                 self.respond(409, "This connection is no longer accepting a decision.")
 
