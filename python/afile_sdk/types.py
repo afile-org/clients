@@ -1,4 +1,4 @@
-"""Public data returned to an agent that implements aFile draft 0.1."""
+"""Public data returned to an agent that implements aFile draft 0.2."""
 
 from typing import Literal, TypedDict
 
@@ -12,7 +12,7 @@ class _Capabilities(TypedDict):
 
 class Discovery(_Capabilities, total=False):
     owner_setup_url: str
-    provider_info_url: str
+    server_info_url: str
     directory_url: str
     private_form_url: str
     mcp_endpoint: str
@@ -31,7 +31,7 @@ class PublicIntegration(_DirectoryRegion):
 
 
 class PublicDirectory(TypedDict):
-    version: Literal["0.1"]
+    version: Literal["0.2"]
     operations: list[str]
     integrations: list[PublicIntegration]
 

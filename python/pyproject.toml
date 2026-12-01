@@ -4,9 +4,16 @@ build-backend = "build_backend"
 backend-path = ["."]
 
 [project]
-name = "afile-agent"
-version = "0.1.0"
-description = "Connect a Python agent to an owner-chosen aFile provider"
+name = "afile-sdk"
+version = "0.2.0"
+description = "Private storage for AI agents: connect a Python agent to aFile"
 requires-python = ">=3.10"
-license = { text = "Apache-2.0" }
+license = "MIT"
+license-files = ["LICENSE"]
 readme = "README.md"
+authors = [{ name = "aFile, part of aGroup", email = "contact@afile.sh" }]
+
+[project.urls]
+Homepage = "https://afile.sh"
+Source = "https://github.com/afile-org/clients"
+Changelog = "https://github.com/afile-org/clients/blob/main/CHANGELOG.md"

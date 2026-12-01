@@ -60,7 +60,7 @@ def register(transport, name, redirect_uri, persistent):
         "Choose a public agent name of 1–80 characters",
     )
     info = metadata(transport)
-    require("registration_endpoint" in info, "This provider requires a registered client ID and callback")
+    require("registration_endpoint" in info, "This server requires a registered client ID and callback")
     endpoint = transport.endpoint(info["registration_endpoint"])
     grants, scopes = info.get("grant_types_supported"), info.get("scopes_supported")
     ongoing = (
@@ -98,7 +98,7 @@ class Pairing:
         require("?" not in redirect_uri, "Register a callback without a query")
         info = metadata(transport)
         methods = info.get("code_challenge_methods_supported")
-        require(isinstance(methods, list) and "S256" in methods, "The vault must support S256 PKCE")
+        require(isinstance(methods, list) and "S256" in methods, "The server must support S256 PKCE")
         authorization = transport.endpoint(info.get("authorization_endpoint"))
         self._endpoint = transport.endpoint(info.get("token_endpoint"))
         self._transport = transport
@@ -159,7 +159,7 @@ class Pairing:
             verifier, self._verifier = self._verifier, None
         if "error" in query:
             require(query["error"] != ["access_denied"], "The owner declined the connection")
-            raise ValueError("The provider could not authorize the connection")
+            raise ValueError("The server could not authorize the connection")
         codes = query["code"]
         value = self._transport.request(
             self._endpoint,
@@ -178,12 +178,12 @@ class Pairing:
 def renew(transport, grant):
     require(
         isinstance(grant, Grant) and grant.origin == transport.origin and string(grant.refresh_token),
-        "Pair this agent with the selected vault for ongoing access",
+        "Pair this agent with the selected server for ongoing access",
     )
     info = metadata(transport)
     grants = info.get("grant_types_supported")
     require(
-        isinstance(grants, list) and "refresh_token" in grants, "The vault cannot renew this connection"
+        isinstance(grants, list) and "refresh_token" in grants, "The server cannot renew this connection"
     )
     value = transport.request(
         transport.endpoint(info.get("token_endpoint")),

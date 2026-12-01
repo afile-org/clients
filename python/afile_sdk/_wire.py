@@ -1,4 +1,4 @@
-"""The HTTPS boundary for aFile agent-http 0.1. Only specified results reach callers."""
+"""The HTTPS boundary for aFile agent-http 0.2. Only specified results reach callers."""
 
 import http.client
 import json
@@ -10,11 +10,11 @@ from urllib.parse import urlencode, urlsplit
 
 
 class ProtocolError(ValueError):
-    """The provider or input does not meet the negotiated protocol."""
+    """The server or input does not meet the negotiated protocol."""
 
 
-class VaultError(Exception):
-    """A provider error with a bounded, public code."""
+class AFileServerError(Exception):
+    """A server error with a bounded, public code."""
 
     def __init__(self, status, code):
         self.status = status
@@ -93,7 +93,7 @@ def authority(parsed):
 
 def provider_origin(value):
     parts = url_parts(value)
-    require(parts.path in {"", "/"} and "?" not in value, "Choose only the HTTPS vault origin")
+    require(parts.path in {"", "/"} and "?" not in value, "Choose only the HTTPS server origin")
     host = "[" + parts.hostname + "]" if ":" in parts.hostname else parts.hostname
     return "https://" + host + (f":{parts.port}" if parts.port not in (None, 443) else "")
 
@@ -101,7 +101,7 @@ def provider_origin(value):
 def distinct_object(pairs):
     result = {}
     for key, value in pairs:
-        require(key not in result, "Duplicate member in provider response")
+        require(key not in result, "Duplicate member in server response")
         result[key] = value
     return result
 
@@ -120,7 +120,7 @@ class Transport:
         p = url_parts(value)
         require(
             authority(p) == authority(self._address) and (query or "?" not in value),
-            "Unexpected vault endpoint",
+            "Unexpected server endpoint",
         )
         return value
 
@@ -146,10 +146,10 @@ class Transport:
         try:
             conn.request(method, path, body=body, headers=headers)
             response = conn.getresponse()
-            require(not 300 <= response.status < 400, "The vault returned a redirect")
+            require(not 300 <= response.status < 400, "The server returned a redirect")
             require(response.headers.get_content_type() == "application/json", "Expected a JSON response")
             raw = response.read(65537)
-            require(len(raw) <= 65536, "Oversized vault response")
+            require(len(raw) <= 65536, "Oversized server response")
             try:
                 result = json.loads(
                     raw.decode("utf-8"),
@@ -161,14 +161,14 @@ class Transport:
             require(isinstance(result, dict), "Expected a JSON object")
             if not 200 <= response.status < 300:
                 code = result.get("error")
-                # Providers may add problem details (status, code, detail, next) beside "error".
+                # Servers may add problem details (status, code, detail, next) beside "error".
                 known = (
                     set(result) <= {"error", "status", "code", "detail", "next"}
                     and isinstance(code, str)
                     and code in ERRORS
                     and result.get("code", code) == code
                 )
-                raise VaultError(response.status, code if known else "provider_error")
+                raise AFileServerError(response.status, code if known else "provider_error")
             return result
         finally:
             conn.close()
@@ -190,14 +190,14 @@ def string_list(value):
 def discovery(transport):
     doc = transport.request(transport.origin + "/.well-known/afile")
     for key in ("versions", "operations", "profiles"):
-        require(string_list(doc.get(key)), "Invalid vault capabilities")
+        require(string_list(doc.get(key)), "Invalid server capabilities")
     profiles = doc["profiles"]
     ops = doc["operations"]
-    require("0.1" in doc["versions"] and "agent-http" in profiles, "Unsupported vault binding")
+    require("0.2" in doc["versions"] and "agent-http" in profiles, "Unsupported server binding")
     require("order-status" not in profiles or "orders.get_status" in ops, "Invalid order status capabilities")
     result = {key: doc[key] for key in ("versions", "operations", "profiles")}
     result["api_base"] = transport.endpoint(doc.get("api_base"), query=False)
-    for key in ("owner_setup_url", "private_form_url", "provider_info_url", "directory_url"):
+    for key in ("owner_setup_url", "private_form_url", "server_info_url", "directory_url"):
         if key in doc:
             result[key] = transport.endpoint(doc[key], query=False)
     require(("mcp_endpoint" in doc) == ("mcp-http" in profiles), "Invalid MCP discovery")
@@ -209,8 +209,8 @@ def discovery(transport):
         types = doc["save_detail_types"]
         require(string_list(types) and set(types) <= DETAILS, "Invalid private save types")
         result["save_detail_types"] = types
-    require("setup-invitation" not in profiles or "vault.request_setup" in ops, "Missing setup operation")
-    require("save-detail" not in profiles or "vault.save_detail" in ops, "Missing save operation")
+    require("setup-invitation" not in profiles or "details.request_setup" in ops, "Missing setup operation")
+    require("save-detail" not in profiles or "details.save" in ops, "Missing save operation")
     require(
         "payment-method-setup" not in profiles or "payments.save_method" in ops,
         "Missing payment setup operation",
@@ -223,7 +223,7 @@ def discovery(transport):
 
 
 def public_directory(doc, advertised):
-    require(set(doc) == {"version", "operations", "integrations"} and doc["version"] == "0.1",
+    require(set(doc) == {"version", "operations", "integrations"} and doc["version"] == "0.2",
             "Invalid public directory")
     ops = doc["operations"]
     require((ops == [] or string_list(ops)) and set(ops) <= set(advertised),

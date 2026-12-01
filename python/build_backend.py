@@ -20,21 +20,24 @@ def build_wheel(wheel_directory, config_settings=None, metadata_directory=None):
     version = tomllib.loads((PROJECT / "pyproject.toml").read_text("utf-8"))["project"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("Expected a numeric aFile release version")
-    dist = f"afile_agent-{version}.dist-info"
-    name = f"afile_agent-{version}-py3-none-any.whl"
+    dist = f"afile_sdk-{version}.dist-info"
+    name = f"afile_sdk-{version}-py3-none-any.whl"
     files = {}
     for module in ("__init__.py", "_wire.py", "_authorization.py", "_loopback.py", "types.py", "py.typed"):
-        files["afile_agent/" + module] = (PROJECT / "afile_agent" / module).read_bytes()
+        files["afile_sdk/" + module] = (PROJECT / "afile_sdk" / module).read_bytes()
     meta = (
-        "Metadata-Version: 2.4\nName: afile-agent\nVersion: "
+        "Metadata-Version: 2.4\nName: afile-sdk\nVersion: "
         + version
-        + "\nSummary: Connect a Python agent to an owner-chosen aFile provider"
-        "\nRequires-Python: >=3.10\nLicense-Expression: Apache-2.0"
-        "\nLicense-File: Apache-2.0.txt\nDescription-Content-Type: text/plain\n\n"
-        "Discover an owner's vault, offer private links and use owner-approved requests over HTTPS.\n"
+        + "\nSummary: Private storage for AI agents: connect a Python agent to aFile"
+        "\nAuthor-email: \"aFile, part of aGroup\" <contact@afile.sh>"
+        "\nProject-URL: Homepage, https://afile.sh"
+        "\nProject-URL: Source, https://github.com/afile-org/clients"
+        "\nRequires-Python: >=3.10\nLicense-Expression: MIT"
+        "\nLicense-File: LICENSE\nDescription-Content-Type: text/markdown\n\n"
+        + (PROJECT / "README.md").read_text("utf-8")
     )
     files[dist + "/METADATA"] = meta.encode()
-    files[dist + "/licenses/Apache-2.0.txt"] = (PROJECT / "LICENSES/Apache-2.0.txt").read_bytes()
+    files[dist + "/licenses/LICENSE"] = (PROJECT / "LICENSE").read_bytes()
     files[dist + "/WHEEL"] = (
         b"Wheel-Version: 1.0\nGenerator: aFile\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
     )

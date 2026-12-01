@@ -16,7 +16,7 @@ class _IPv6Server(ThreadingHTTPServer):
     address_family = socket.AF_INET6
 
 
-def pair_local(vault, *, present, name, client_id, redirect_uri, persistent, timeout):
+def pair_local(afile_server, *, present, name, client_id, redirect_uri, persistent, timeout):
     require(callable(present), "Supply a function that presents the pairing URL to the owner")
     require(type(timeout) in (int, float) and math.isfinite(timeout) and timeout > 0,
             "Choose a positive pairing timeout")
@@ -86,8 +86,8 @@ def pair_local(vault, *, present, name, client_id, redirect_uri, persistent, tim
         callback = redirect_uri or ("http://" + authority + path)
         require(urlsplit(callback).netloc == authority, "Use the exact bound loopback address")
         if client_id is None:
-            client_id = vault.register_client(name, callback, persistent=persistent)
-        flow = vault.begin_connection(client_id, callback, persistent=persistent)
+            client_id = afile_server.register_client(name, callback, persistent=persistent)
+        flow = afile_server.begin_connection(client_id, callback, persistent=persistent)
         thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": 0.1}, daemon=True)
         deadline = time.monotonic() + min(timeout, 300)
         thread.start()

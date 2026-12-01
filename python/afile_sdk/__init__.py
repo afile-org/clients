@@ -1,4 +1,4 @@
-"""A personal agent's HTTPS client for an owner-chosen aFile provider."""
+"""A personal agent's HTTPS client for an owner-chosen aFile server."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from ._authorization import Grant, Pairing, register, renew
 from ._wire import (
     ProtocolError,
     Transport,
-    VaultError,
+    AFileServerError,
     discovery,
     public_directory,
     require,
@@ -30,10 +30,10 @@ from .types import (
     WebsiteFormLink,
 )
 
-__all__ = ["Agent", "Grant", "Pairing", "ProtocolError", "Vault", "VaultError"]
+__all__ = ["Agent", "Grant", "Pairing", "ProtocolError", "AFileServer", "AFileServerError"]
 
 
-class Vault:
+class AFileServer:
     def __init__(self, origin: str, *, cafile: str | os.PathLike | None = None, timeout: float = 15):
         self._transport = Transport(origin, cafile, timeout)
 
@@ -42,12 +42,12 @@ class Vault:
 
     def directory(self) -> PublicDirectory:
         info = self.discover()
-        require("directory_url" in info, "This provider does not publish a directory")
+        require("directory_url" in info, "This server does not publish a directory")
         return public_directory(self._transport.request(info["directory_url"]), info["operations"])
 
     def owner_setup_link(self) -> str:
         info = self.discover()
-        require("owner_setup_url" in info, "The vault does not offer a public setup link")
+        require("owner_setup_url" in info, "The server does not offer a public setup link")
         return info["owner_setup_url"]
 
     def private_save_link(self, detail_type: str) -> str:
@@ -57,13 +57,13 @@ class Vault:
             types.append("payment_method")
         require(
             "private-save-link" in info["profiles"] and detail_type in types,
-            "The vault does not offer a private save link for this type",
+            "The server does not offer a private save link for this type",
         )
         return self._transport.origin + "/save/" + detail_type
 
     def website_form_link(self) -> WebsiteFormLink:
         info = self.discover()
-        require("private_form_url" in info, "The vault does not offer a private website form")
+        require("private_form_url" in info, "The server does not offer a private website form")
         return {
             "private_form_url": info["private_form_url"],
             "document_upload": "document-upload-form" in info["profiles"],
@@ -72,7 +72,7 @@ class Vault:
         }
 
     def register_client(self, name: str, redirect_uri: str, *, persistent: bool = True) -> str:
-        """Register a public client once when the selected provider offers registration."""
+        """Register a public client once when the selected server offers registration."""
         return register(self._transport, name, redirect_uri, persistent)
 
     def begin_connection(self, client_id: str, redirect_uri: str, *, persistent: bool = True) -> Pairing:
@@ -95,7 +95,7 @@ class Vault:
                 isinstance(grant, Grant)
                 and grant.origin == self._transport.origin
                 and access_token is None,
-                "Use a grant for the selected vault",
+                "Use a grant for the selected server",
             )
             access_token = grant.access_token
         require(
@@ -119,7 +119,7 @@ class Agent:
         self._token = token
 
     def _request(self, method, path, *, data=None, key=None):
-        headers = {"Authorization": "Bearer " + self._token, "AFile-Version": "0.1"}
+        headers = {"Authorization": "Bearer " + self._token, "AFile-Version": "0.2"}
         if key is not None:
             headers["Idempotency-Key"] = key
         return self._transport.request(
@@ -133,13 +133,13 @@ class Agent:
         )
         require(
             profile in self._info["profiles"] and data["operation"] in self._info["operations"],
-            "The vault does not support this operation",
+            "The server does not support this operation",
         )
         result = self._request("POST", "/requests", data=data, key=key)
         return resource(self._transport, result, operation=receipt, order_id=order)
 
     def request_setup(self, *, idempotency_key: str) -> SetupResponse:
-        return self._create({"operation": "vault.request_setup"}, idempotency_key, "setup-invitation", "setup")
+        return self._create({"operation": "details.request_setup"}, idempotency_key, "setup-invitation", "setup")
 
     def request_save(self, detail_type: str, *, idempotency_key: str) -> SaveResponse:
         if detail_type == "payment_method":
@@ -148,7 +148,7 @@ class Agent:
             )
         require(detail_type in self._info.get("save_detail_types", []), "Unsupported private detail type")
         return self._create(
-            {"operation": "vault.save_detail", "detail_type": detail_type},
+            {"operation": "details.save", "detail_type": detail_type},
             idempotency_key,
             "save-detail",
             "save",

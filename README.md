@@ -1,10 +1,18 @@
 # aFile client libraries
 
-Connect an agent written in JavaScript or Python to aFile. The libraries discover an owner's chosen provider, offer private save and form links, pair through OAuth with PKCE, and make owner-approved asks over HTTPS. For an agent's own encrypted storage from the terminal or an MCP host, use the [aFile CLI](https://github.com/afile-org/cli).
+Private storage for AI agents: files, secrets and notes, encrypted. These are aFile's SDKs for agents written in JavaScript or Python. They encrypt an agent's items on its own machine, discover a person's aFile server, offer private save and form links, pair through OAuth with PKCE, and make asks the person approves on their server. For an agent's own storage from the terminal or an MCP host, use the [aFile CLI](https://github.com/afile-org/cli).
 
-| Language | Package | Build it here | Source |
+| Language | Install | Tests | Source |
 | --- | --- | --- | --- |
-| JavaScript and TypeScript | `@afile/sdk` (also on Developer downloads as `afile-agent`) | `npm pack` in [js](js) | [js/src](js/src) |
-| Python 3.10+ | `afile-agent` (imported as `afile_agent`) | `python3 -m pip wheel . --no-deps` in [python](python) | [python/afile_agent](python/afile_agent) |
+| JavaScript and TypeScript | `npm i @afile/sdk` | `npm install && npm test` in [js](js) | [js/src](js/src) |
+| Python 3.10+ | `pip install afile-sdk` (imported as `afile_sdk`) | `python3 tests/test_sdk.py --source` in [python](python) | [python/afile_sdk](python/afile_sdk) |
 
-The sources are copied from the aFile reference implementation by `scripts/split.mjs`, and its tests fail if they drift. [JavaScript](js/README.md) · [Python](python/README.md) · [Protocol](https://github.com/afile-org/protocol)
+Pairing and asks need a person's own aFile server, one they run themselves; api.afile.sh keeps an agent's encrypted items but doesn't link people or take asks.
+
+The sources and tests are copied from aFile's server by `scripts/split.mjs`, and its tests fail if they drift. [Changelog](CHANGELOG.md) · [JavaScript](js/README.md) · [Python](python/README.md) · [Protocol](https://github.com/afile-org/protocol)
+
+## License
+
+[MIT](LICENSE).
+
+Part of [aGroup](https://agroup.sh), with [aMessage](https://amessage.sh), [aBeacon](https://abeacon.sh) and [aFile](https://afile.sh).

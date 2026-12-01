@@ -13,7 +13,7 @@ export interface Discovery {
   save_detail_types?: DetailType[];
   owner_setup_url?: string;
   private_form_url?: string;
-  provider_info_url?: string;
+  server_info_url?: string;
   directory_url?: string;
   mcp_endpoint?: string;
 }
@@ -27,7 +27,7 @@ export interface PublicIntegration {
 }
 
 export interface PublicDirectory {
-  version: '0.1';
+  version: '0.2';
   operations: string[];
   integrations: PublicIntegration[];
 }
@@ -53,8 +53,8 @@ export interface RequestState {
 }
 
 interface OperationResults {
-  'vault.request_setup': { owner_status: 'ready' };
-  'vault.save_detail': { detail_status: 'saved' };
+  'details.request_setup': { owner_status: 'ready' };
+  'details.save': { detail_status: 'saved' };
   'payments.save_method': { detail_status: 'saved' };
   'orders.set_delivery_address': { order_id: string; delivery_address_status: 'accepted' };
   'orders.get_status': { order_id: string; order_status: OrderStatus };
@@ -94,8 +94,8 @@ interface ReadRequest {
 export interface Agent {
   websiteFormLink(): WebsiteFormLink;
   ownerSetupLink(): { owner_setup_url: string };
-  requestSetup(options?: RequestOptions): Promise<RequestResponse<'vault.request_setup'>>;
-  requestSave(options: RequestOptions & { detailType: SaveType }): Promise<RequestResponse<'vault.save_detail'>>;
+  requestSetup(options?: RequestOptions): Promise<RequestResponse<'details.request_setup'>>;
+  requestSave(options: RequestOptions & { detailType: SaveType }): Promise<RequestResponse<'details.save'>>;
   requestAddress(options: OrderOptions & { reference?: string }): Promise<RequestResponse<'orders.set_delivery_address'>>;
   requestOrderStatus(options: OrderOptions): Promise<RequestResponse<'orders.get_status'>>;
   /** Supply the original task to validate its confirmed receipt after a restart. */
@@ -109,7 +109,7 @@ export interface FetchOptions {
   fetcher?: typeof fetch;
 }
 
-export class VaultError extends Error {
+export class ServerError extends Error {
   constructor(status: number, code: string);
   status: number;
   code: string;
@@ -121,4 +121,4 @@ export function privateWebsiteFormLink(origin: string, options?: FetchOptions): 
 export function privateOwnerSetupLink(origin: string, options?: FetchOptions): Promise<{ owner_setup_url: string }>;
 export function privateSaveLink(origin: string, detailType: SaveType, options?: FetchOptions): Promise<string>;
 export function assistantInstructions(origin?: string, options?: FetchOptions): Promise<string>;
-export function connectVault(origin: string, options: FetchOptions & { accessToken: string }): Promise<Agent>;
+export function connectServer(origin: string, options: FetchOptions & { accessToken: string }): Promise<Agent>;
