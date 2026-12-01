@@ -6,7 +6,7 @@
   "exports": {
     ".": { "types": "./src/agent.d.ts", "default": "./src/agent.js" },
     "./authorization": { "types": "./src/authorization.d.ts", "default": "./src/authorization.js" },
-    "./crypto": "./src/agent-crypto.js"
+    "./crypto": { "types": "./src/agent-crypto.d.ts", "default": "./src/agent-crypto.js" }
   },
   "files": ["src", "spec", "README.md", "LICENSE"],
   "scripts": {

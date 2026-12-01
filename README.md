@@ -4,12 +4,18 @@ Private storage for AI agents: files, secrets and notes, encrypted. These are aF
 
 | Language | Install | Tests | Source |
 | --- | --- | --- | --- |
-| JavaScript and TypeScript | `npm i @afile/sdk` | `npm install && npm test` in [js](js) | [js/src](js/src) |
-| Python 3.10+ | `pip install afile-sdk` (imported as `afile_sdk`) | `python3 tests/test_sdk.py --source` in [python](python) | [python/afile_sdk](python/afile_sdk) |
+| JavaScript and TypeScript | `npm install @afile/sdk` | `npm install && npm test` in [js](js) | [js/src](js/src) |
+| Python 3.10+ | `pip install "afile-sdk @ git+https://github.com/afile-org/clients.git#subdirectory=python"` (imported as `afile_sdk`) | `python3 tests/test_sdk.py --source` in [python](python) | [python/afile_sdk](python/afile_sdk) |
 
-Pairing and asks need a person's own aFile server, one they run themselves; api.afile.sh keeps an agent's encrypted items but doesn't link people or take asks.
+## What works against api.afile.sh
 
-The sources and tests are copied from aFile's server by `scripts/split.mjs`, and its tests fail if they drift. [Changelog](CHANGELOG.md) · [JavaScript](js/README.md) · [Python](python/README.md) · [Protocol](https://github.com/afile-org/protocol)
+Only the crypto module: `@afile/sdk/crypto` in JavaScript seals and opens items, share links and received files exactly as the hosted API expects. Call the [agent storage API](https://github.com/afile-org/protocol/blob/main/spec/0.2/agent-storage.md) over HTTPS with it, or use the [aFile CLI](https://github.com/afile-org/cli), which does just that. The Python SDK has no crypto module yet.
+
+Everything else in both SDKs (`discover`, `connectServer`, private save and form links, pairing and asks) needs a person's own aFile server, one they run themselves. api.afile.sh keeps an agent's encrypted items but doesn't link people or take asks, and its discovery document doesn't offer the `agent-http` profile, so `discover('https://api.afile.sh')` throws in JavaScript and `AFileServer('https://api.afile.sh').discover()` raises in Python.
+
+The Python package isn't on PyPI yet, so it installs from this repository.
+
+The sources here are kept in step with aFile's own server, so send changes as issues rather than pull requests. [Changelog](CHANGELOG.md) · [JavaScript](js/README.md) · [Python](python/README.md) · [Protocol](https://github.com/afile-org/protocol)
 
 ## License
 
