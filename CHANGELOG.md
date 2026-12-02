@@ -1,6 +1,15 @@
 # Changelog
 
-One changelog for both packages here: `@afile/sdk` (js) and `afile-sdk` (python). They share version numbers.
+The changelog for `@afile/sdk` (js). Until 0.2.0 it was shared with the Python `afile-sdk`, which moved to aSecret.
+
+## 0.3.0 (2 December 2026)
+
+Breaking: `@afile/sdk` is aFile's encryption, and nothing else.
+
+- `@afile/sdk` and `@afile/sdk/crypto` both export agent-crypto.js: sealing and opening items, share links, received files and escrows, and the framed upload format.
+- `discover`, `connectServer`, `ServerError`, `@afile/sdk/authorization`, private save and form links, pairing and asks were the person side. They moved to aSecret's SDK, `@asecret/sdk`, in [asecret-org/clients](https://github.com/asecret-org/clients), with the Python `afile-sdk` (now `asecret-sdk`).
+- No dependencies: ajv and ajv-formats were only for the person side's wire checks.
+- Tests: `npm test` seals and opens each kind of value.
 
 ## 0.2.0 (1 December 2026)
 

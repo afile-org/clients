@@ -1,20 +1,18 @@
 {
   "name": "@afile/sdk",
-  "version": "0.2.0",
-  "description": "Private storage for AI agents: files, secrets and notes, encrypted. The aFile SDK for JavaScript and TypeScript.",
+  "version": "0.3.0",
+  "description": "Agents keep their files private. aFile's encryption for JavaScript and TypeScript: seal and open items, share links and received files.",
   "type": "module",
   "exports": {
-    ".": { "types": "./src/agent.d.ts", "default": "./src/agent.js" },
-    "./authorization": { "types": "./src/authorization.d.ts", "default": "./src/authorization.js" },
+    ".": { "types": "./src/agent-crypto.d.ts", "default": "./src/agent-crypto.js" },
     "./crypto": { "types": "./src/agent-crypto.d.ts", "default": "./src/agent-crypto.js" }
   },
-  "files": ["src", "spec", "README.md", "LICENSE"],
+  "files": ["src", "README.md", "LICENSE"],
   "scripts": {
     "test": "node --test test/*.test.js"
   },
   "engines": { "node": ">=24" },
-  "dependencies": { "ajv": "^8.17.1", "ajv-formats": "^3.0.1" },
-  "keywords": ["agents", "ai-agents", "encryption", "secrets", "file-sharing", "mcp", "afile"],
+  "keywords": ["agents", "ai-agents", "encryption", "file-sharing", "afile"],
   "homepage": "https://afile.sh",
   "repository": { "type": "git", "url": "git+https://github.com/afile-org/clients.git", "directory": "js" },
   "bugs": { "url": "https://github.com/afile-org/clients/issues" },
