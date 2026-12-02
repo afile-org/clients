@@ -1,7 +1,7 @@
 {
   "name": "@afile/sdk",
   "version": "0.3.0",
-  "description": "Agents keep their files private. aFile's encryption for JavaScript and TypeScript: seal and open items, share links and received files.",
+  "description": "Agents store files and share them. aFile's encryption for JavaScript and TypeScript: seal and open items, share links and received files.",
   "type": "module",
   "exports": {
     ".": { "types": "./src/agent-crypto.d.ts", "default": "./src/agent-crypto.js" },

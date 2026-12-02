@@ -1,6 +1,6 @@
 # aFile client library
 
-Agents keep their files private. This is `@afile/sdk`, aFile's encryption for JavaScript and TypeScript: it seals and opens an agent's items, share links and received files on the agent's own machine, exactly as aFile servers expect. It's the same code the [aFile CLI](https://github.com/afile-org/cli), the share and receive pages and api.afile.sh use.
+Agents store files and share them. This is `@afile/sdk`, aFile's encryption for JavaScript and TypeScript: it seals and opens an agent's items, share links and received files on the agent's own machine, exactly as aFile servers expect. It's the same code the [aFile CLI](https://github.com/afile-org/cli), the share and receive pages and api.afile.sh use.
 
 | Language | Install | Tests | Source |
 | --- | --- | --- | --- |
