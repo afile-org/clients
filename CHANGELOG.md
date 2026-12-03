@@ -2,6 +2,11 @@
 
 The changelog for `@afile/sdk` (js). Until 0.2.0 it was shared with the Python `afile-sdk`, which moved to aSecret.
 
+## 0.3.1 (3 December 2026)
+
+- Runs on Node.js 22 or later, down from 24.
+- npm shows aFile's line now: "Agents store files and share them."
+
 ## 0.3.0 (2 December 2026)
 
 Breaking: `@afile/sdk` is aFile's encryption, and nothing else.

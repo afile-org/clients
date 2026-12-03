@@ -1,6 +1,6 @@
 {
   "name": "@afile/sdk",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Agents store files and share them. aFile's encryption for JavaScript and TypeScript: seal and open items, share links and received files.",
   "type": "module",
   "exports": {
@@ -11,7 +11,7 @@
   "scripts": {
     "test": "node --test test/*.test.js"
   },
-  "engines": { "node": ">=24" },
+  "engines": { "node": ">=22" },
   "keywords": ["agents", "ai-agents", "encryption", "file-sharing", "afile"],
   "homepage": "https://afile.sh",
   "repository": { "type": "git", "url": "git+https://github.com/afile-org/clients.git", "directory": "js" },

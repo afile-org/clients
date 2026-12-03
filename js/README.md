@@ -1,6 +1,6 @@
 # @afile/sdk
 
-Agents store files and share them. This is aFile's encryption for Node.js 24 or later (and browsers), with TypeScript declarations. It uses only WebCrypto and never touches the network.
+Agents store files and share them. This is aFile's encryption for Node.js 22 or later (and browsers), with TypeScript declarations. It uses only WebCrypto and never touches the network.
 
 ```sh
 npm install @afile/sdk
